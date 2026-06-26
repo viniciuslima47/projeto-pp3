@@ -78,8 +78,6 @@ export default function App() {
   const [usuario, setUsuario] = useState(null);
   const [carregando, setCarregando] = useState(false);
 
-  // Restaura sessão salva ao abrir o app
-
   const handleLogin = async (token, dadosUsuario) => {
     await salvarSessao(token, dadosUsuario);
     setUsuario(dadosUsuario);
@@ -341,8 +339,6 @@ function ForgotPasswordScreen({ navigation }) {
   const [email, setEmail] = useState("");
   const [enviado, setEnviado] = useState(false);
 
-  // O backend não tem rota de reset de senha por e-mail ainda,
-  // então mantemos o comportamento visual de confirmação.
   const handleEnviar = () => {
     if (!email) return;
     setEnviado(true);
@@ -601,7 +597,6 @@ function HomeScreen({ navigation, usuario }) {
     }
   }, []);
 
-  // Recarrega ao focar a tela (ex: ao voltar de NovaManifestacao)
   useEffect(() => {
     const unsub = navigation.addListener("focus", carregarManifestacoes);
     return unsub;
@@ -944,7 +939,6 @@ function NovaManifestacaoScreen({ navigation }) {
         campus,
         anonimo,
       });
-      // Navega para confirmação com o protocolo real vindo do backend
       navigation.navigate("Confirmacao", { id: data.manifestacao.id });
     } catch (err) {
       console.log("Erro completo:", err);
@@ -1146,7 +1140,6 @@ function NotificacoesScreen() {
         setNotificacoes(data.notificacoes || []);
         setNaoLidas(data.nao_lidas || 0);
       } catch (e) {
-        // silencia erro — tela mostra vazia
       } finally {
         setLoading(false);
       }
